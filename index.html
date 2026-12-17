@@ -447,6 +447,8 @@
 
     <div class="flex flex-wrap gap-1.5 border-b border-stone-200 bg-stone-100/80 px-4 py-2.5 text-xs font-bold">
       <button type="button" data-admin-tab="meta" class="admin-tab rounded-full bg-amber-400 px-3.5 py-1.5 text-stone-950">Spenden &amp; Basis</button>
+      <button type="button" data-admin-tab="texts" class="admin-tab rounded-full px-3.5 py-1.5 text-stone-600 hover:bg-white">Texte &amp; Meilensteine</button>
+      <button type="button" data-admin-tab="equipment" class="admin-tab rounded-full px-3.5 py-1.5 text-stone-600 hover:bg-white">Mittelverwendung</button>
       <button type="button" data-admin-tab="roadmap" class="admin-tab rounded-full px-3.5 py-1.5 text-stone-600 hover:bg-white">AG-Fortschritt</button>
       <button type="button" data-admin-tab="projects" class="admin-tab rounded-full px-3.5 py-1.5 text-stone-600 hover:bg-white">Projekte</button>
       <button type="button" data-admin-tab="wall" class="admin-tab rounded-full px-3.5 py-1.5 text-stone-600 hover:bg-white">Wall of Fame</button>
@@ -584,6 +586,7 @@
       let liveRaw = '';
       let activeProjectFilter = 'all';
       let activeAdminTab = 'meta';
+      let editingEquipmentIndex = null;
 
       const readDraft = () => {
         try {
@@ -647,10 +650,12 @@
           `;
           inner.querySelector('#banner-export').addEventListener('click', () => {
             activeAdminTab = 'export';
+            editingEquipmentIndex = null;
             openAdmin();
           });
           inner.querySelector('#banner-discard').addEventListener('click', () => {
             clearDraft();
+            editingEquipmentIndex = null;
             if (liveData) {
               data = normalizeData(liveData);
               showBanner(null);
@@ -1023,6 +1028,7 @@
                 <input name="gofundmeUrl" type="url" value="${esc(m.gofundmeUrl)}" class="mt-1 ${inputCls}" /></label>
               <label class="block sm:col-span-2"><span class="text-xs font-semibold text-stone-600">Kontakt-E-Mail (Sachspenden)</span>
                 <input name="contactEmail" type="email" value="${esc(m.contactEmail)}" class="mt-1 ${inputCls}" /></label>
+              <p class="text-xs text-stone-500 sm:col-span-2">Überschriften, die 4 Info-Kacheln und Spenden-Meilensteine findest du direkt im Tab <strong>Texte &amp; Meilensteine</strong>.</p>
               <div class="flex justify-end sm:col-span-2">
                 <button type="submit" class="rounded-full bg-emerald-700 px-5 py-2.5 font-bold text-white shadow-sm hover:bg-emerald-800">Sofort übernehmen</button>
               </div>
@@ -1037,12 +1043,274 @@
             data.meta.raised = Number(fd.get('raised')) || 0;
             data.meta.goal = Math.max(1, Number(fd.get('goal')) || 5000);
             data.meta.donors = Number(fd.get('donors')) || 0;
-            data.meta.statusDate = fd.get('statusDate').trim();
-            data.meta.gofundmeUrl = fd.get('gofundmeUrl').trim();
-            data.meta.contactEmail = fd.get('contactEmail').trim();
+            data.meta.statusDate = String(fd.get('statusDate') || '').trim();
+            data.meta.gofundmeUrl = String(fd.get('gofundmeUrl') || '').trim();
+            data.meta.contactEmail = String(fd.get('contactEmail') || '').trim();
             saveDraft();
             renderAll();
             showToast('Entwurf aktualisiert – noch unter „Export“ sichern!');
+          });
+        }
+
+        else if (activeAdminTab === 'texts') {
+          const m = data.meta;
+          box.innerHTML = `
+            <form id="admin-texts-form" class="grid gap-3 rounded-2xl border border-stone-200 bg-white p-4 sm:grid-cols-2">
+              <div class="font-bold text-stone-900 sm:col-span-2">Titel, Hero-Texte &amp; Trägerverein</div>
+              <label class="block"><span class="text-xs font-semibold text-stone-600">Seiten-Titel (oben links)</span>
+                <input name="brand" type="text" value="${esc(m.brand)}" class="mt-1 ${inputCls}" /></label>
+              <label class="block"><span class="text-xs font-semibold text-stone-600">Untertitel (oben links)</span>
+                <input name="subbrand" type="text" value="${esc(m.subbrand)}" class="mt-1 ${inputCls}" /></label>
+              <label class="block sm:col-span-2"><span class="text-xs font-semibold text-stone-600">Badge über der Überschrift</span>
+                <input name="badge" type="text" value="${esc(m.badge)}" class="mt-1 ${inputCls}" /></label>
+              <label class="block sm:col-span-2"><span class="text-xs font-semibold text-stone-600">Große Hero-Überschrift</span>
+                <input name="heroHeadline" type="text" value="${esc(m.heroHeadline)}" class="mt-1 ${inputCls}" /></label>
+              <label class="block sm:col-span-2"><span class="text-xs font-semibold text-stone-600">Einleitungstext</span>
+                <textarea name="heroText" rows="3" class="mt-1 ${inputCls}">${esc(m.heroText)}</textarea></label>
+              <label class="block sm:col-span-2"><span class="text-xs font-semibold text-stone-600">Trägerverein (in der Spendenbox)</span>
+                <input name="association" type="text" value="${esc(m.association)}" class="mt-1 ${inputCls}" /></label>
+              <div class="flex justify-end sm:col-span-2">
+                <button type="submit" class="rounded-full bg-emerald-700 px-5 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-800">Texte übernehmen</button>
+              </div>
+            </form>
+
+            <div class="mt-5 rounded-2xl border border-stone-200 bg-white p-4">
+              <div class="font-bold text-stone-900">Info-Kacheln unter den Buttons</div>
+              <p class="mt-0.5 text-xs text-stone-500">Die 4 kleinen Zahlen-Kacheln im oberen Bereich.</p>
+              <div id="admin-stats-list" class="mt-3 space-y-2"></div>
+              <form id="admin-stat-add" class="mt-3 grid gap-2 border-t border-stone-100 pt-3 sm:grid-cols-12">
+                <input name="value" placeholder="Wert (z. B. 2 Schulen)" required class="${inputCls} text-xs sm:col-span-4" />
+                <input name="label" placeholder="Text darunter (z. B. Gemeinsames Projekt)" required class="${inputCls} text-xs sm:col-span-5" />
+                <button type="submit" class="rounded-full bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800 sm:col-span-3">+ Kachel</button>
+              </form>
+            </div>
+
+            <div class="mt-5 rounded-2xl border border-stone-200 bg-white p-4">
+              <div class="font-bold text-stone-900">Spenden-Meilensteine</div>
+              <p class="mt-0.5 text-xs text-stone-500">Werden nach Betrag sortiert und automatisch grün, sobald der Spendenstand den Wert erreicht.</p>
+              <div id="admin-ms-list" class="mt-3 space-y-2"></div>
+              <form id="admin-ms-add" class="mt-3 grid gap-2 border-t border-stone-100 pt-3 sm:grid-cols-12">
+                <input name="label" placeholder="Meilenstein (z. B. Werkbänke)" required class="${inputCls} text-xs sm:col-span-6" />
+                <input name="amount" type="number" min="0" step="1" placeholder="Betrag (€)" required class="${inputCls} text-xs sm:col-span-3" />
+                <button type="submit" class="rounded-full bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800 sm:col-span-3">+ Ziel</button>
+              </form>
+            </div>
+          `;
+
+          box.querySelector('#admin-texts-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            data.meta.brand = String(fd.get('brand') || '').trim();
+            data.meta.subbrand = String(fd.get('subbrand') || '').trim();
+            data.meta.badge = String(fd.get('badge') || '').trim();
+            data.meta.heroHeadline = String(fd.get('heroHeadline') || '').trim();
+            data.meta.heroText = String(fd.get('heroText') || '').trim();
+            data.meta.association = String(fd.get('association') || '').trim();
+            saveDraft();
+            renderAll();
+            showToast('Texte übernommen – noch unter „Export“ sichern!');
+          });
+
+          const renderStatsEditor = () => {
+            const listEl = box.querySelector('#admin-stats-list');
+            const stats = Array.isArray(data.meta.stats) ? data.meta.stats : [];
+            if (!stats.length) {
+              listEl.innerHTML = `<div class="rounded-xl border border-dashed border-stone-300 px-3 py-2 text-xs text-stone-500">Noch keine Info-Kacheln eingetragen.</div>`;
+              return;
+            }
+            listEl.innerHTML = stats.map((s, i) => `
+              <div class="grid items-center gap-2 rounded-xl border border-stone-200 bg-stone-50/70 p-2 sm:grid-cols-12">
+                <input type="text" value="${esc(s.value)}" data-stat-val="${i}" aria-label="Kachel-Wert" class="${inputCls} py-1.5 text-xs sm:col-span-4" />
+                <input type="text" value="${esc(s.label)}" data-stat-lbl="${i}" aria-label="Kachel-Text" class="${inputCls} py-1.5 text-xs sm:col-span-5" />
+                <div class="flex justify-end gap-1 sm:col-span-3">
+                  <button type="button" data-stat-save="${i}" title="Speichern" class="rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100">OK</button>
+                  <button type="button" data-stat-del="${i}" title="Löschen" class="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100">✕</button>
+                </div>
+              </div>
+            `).join('');
+            listEl.querySelectorAll('[data-stat-save]').forEach((b) => b.addEventListener('click', () => {
+              const idx = Number(b.dataset.statSave);
+              const val = listEl.querySelector(`[data-stat-val="${idx}"]`).value.trim();
+              const lbl = listEl.querySelector(`[data-stat-lbl="${idx}"]`).value.trim();
+              if (!val && !lbl) return;
+              data.meta.stats[idx] = { value: val, label: lbl };
+              saveDraft(); renderAll();
+              showToast('Kachel gespeichert.');
+            }));
+            listEl.querySelectorAll('[data-stat-del]').forEach((b) => b.addEventListener('click', () => {
+              data.meta.stats.splice(Number(b.dataset.statDel), 1);
+              saveDraft(); renderAll(); renderStatsEditor();
+            }));
+          };
+
+          const renderMilestonesEditor = () => {
+            const listEl = box.querySelector('#admin-ms-list');
+            const raised = Math.max(0, Number(data.meta.raised) || 0);
+            if (!data.milestones.length) {
+              listEl.innerHTML = `<div class="rounded-xl border border-dashed border-stone-300 px-3 py-2 text-xs text-stone-500">Noch keine Meilensteine hinterlegt.</div>`;
+              return;
+            }
+            listEl.innerHTML = data.milestones.map((ms, i) => {
+              const hit = raised >= Number(ms.amount);
+              return `
+                <div class="grid items-center gap-2 rounded-xl border border-stone-200 bg-stone-50/70 p-2 sm:grid-cols-12">
+                  <div class="flex items-center gap-1.5 sm:col-span-6">
+                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${hit ? 'bg-emerald-500 text-white' : 'bg-stone-200 text-stone-500'}" title="${hit ? 'Bereits erreicht' : 'Noch offen'}">✓</span>
+                    <input type="text" value="${esc(ms.label)}" data-ms-lbl="${i}" aria-label="Meilenstein-Bezeichnung" class="${inputCls} py-1.5 text-xs" />
+                  </div>
+                  <input type="number" min="0" step="1" value="${esc(ms.amount)}" data-ms-amt="${i}" aria-label="Betrag in Euro" class="${inputCls} py-1.5 text-xs sm:col-span-3" />
+                  <div class="flex justify-end gap-1 sm:col-span-3">
+                    <button type="button" data-ms-save="${i}" title="Speichern" class="rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100">OK</button>
+                    <button type="button" data-ms-del="${i}" title="Löschen" class="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100">✕</button>
+                  </div>
+                </div>
+              `;
+            }).join('');
+            listEl.querySelectorAll('[data-ms-save]').forEach((b) => b.addEventListener('click', () => {
+              const idx = Number(b.dataset.msSave);
+              const lbl = listEl.querySelector(`[data-ms-lbl="${idx}"]`).value.trim();
+              const amt = Math.max(0, Number(listEl.querySelector(`[data-ms-amt="${idx}"]`).value) || 0);
+              if (!lbl) return;
+              data.milestones[idx] = { label: lbl, amount: amt };
+              data.milestones.sort((a, z) => (Number(a.amount) || 0) - (Number(z.amount) || 0));
+              saveDraft(); renderAll(); renderMilestonesEditor();
+              showToast('Meilenstein gespeichert.');
+            }));
+            listEl.querySelectorAll('[data-ms-del]').forEach((b) => b.addEventListener('click', () => {
+              data.milestones.splice(Number(b.dataset.msDel), 1);
+              saveDraft(); renderAll(); renderMilestonesEditor();
+            }));
+          };
+
+          renderStatsEditor();
+          renderMilestonesEditor();
+
+          box.querySelector('#admin-stat-add').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            if (!Array.isArray(data.meta.stats)) data.meta.stats = [];
+            data.meta.stats.push({
+              value: String(fd.get('value') || '').trim(),
+              label: String(fd.get('label') || '').trim()
+            });
+            e.target.reset();
+            saveDraft(); renderAll(); renderStatsEditor();
+            showToast('Info-Kachel hinzugefügt.');
+          });
+
+          box.querySelector('#admin-ms-add').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            data.milestones.push({
+              label: String(fd.get('label') || '').trim(),
+              amount: Math.max(0, Number(fd.get('amount')) || 0)
+            });
+            data.milestones.sort((a, z) => (Number(a.amount) || 0) - (Number(z.amount) || 0));
+            e.target.reset();
+            saveDraft(); renderAll(); renderMilestonesEditor();
+            showToast('Meilenstein hinzugefügt.');
+          });
+        }
+
+        else if (activeAdminTab === 'equipment') {
+          const isEdit = editingEquipmentIndex !== null && data.equipment[editingEquipmentIndex];
+          const eq = isEdit ? data.equipment[editingEquipmentIndex] : { tag: '', title: '', desc: '', status: 'geplant' };
+          box.innerHTML = `
+            <div class="mb-5 space-y-2">
+              ${data.equipment.length ? data.equipment.map((item, i) => {
+                const st = statusStyles[item.status] || statusStyles.geplant;
+                const activeRow = isEdit && editingEquipmentIndex === i;
+                return `
+                  <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border ${activeRow ? 'border-amber-400 bg-amber-50/70' : 'border-stone-200 bg-white'} px-4 py-3">
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="truncate font-bold text-stone-900">${esc(item.title)}</span>
+                        <span class="rounded-full border px-2 py-0.5 text-[10px] font-bold ${st.cls}">${esc(st.label)}</span>
+                      </div>
+                      <div class="truncate text-xs text-stone-500">${esc(item.tag)} • ${esc(item.desc)}</div>
+                    </div>
+                    <div class="flex shrink-0 flex-wrap gap-1">
+                      <button type="button" data-eq-up="${i}" title="Nach oben" ${i === 0 ? 'disabled' : ''} class="rounded-full border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-bold text-stone-700 hover:bg-stone-100 disabled:opacity-35">↑</button>
+                      <button type="button" data-eq-down="${i}" title="Nach unten" ${i === data.equipment.length - 1 ? 'disabled' : ''} class="rounded-full border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-bold text-stone-700 hover:bg-stone-100 disabled:opacity-35">↓</button>
+                      <button type="button" data-eq-cycle="${i}" class="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-900 hover:bg-amber-100">Status</button>
+                      <button type="button" data-eq-edit="${i}" class="rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-800 hover:bg-sky-100">Bearbeiten</button>
+                      <button type="button" data-eq-del="${i}" class="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100">Löschen</button>
+                    </div>
+                  </div>
+                `;
+              }).join('') : `<div class="rounded-2xl border border-dashed border-stone-300 bg-white/70 p-4 text-center text-xs text-stone-500">Noch keine Ausstattung eingetragen.</div>`}
+            </div>
+            <form id="admin-eq-form" class="grid gap-3 rounded-2xl border ${isEdit ? 'border-amber-300 bg-amber-50/40' : 'border-stone-200 bg-white'} p-4 sm:grid-cols-2">
+              <div class="font-bold text-stone-900 sm:col-span-2">${isEdit ? 'Ausstattungs-Karte bearbeiten' : 'Neue Ausstattungs-Karte anlegen'}</div>
+              <input name="tag" value="${esc(eq.tag)}" placeholder="Kategorie (z. B. Fertigung, Löten, CAD)" required class="${inputCls}" />
+              <select name="status" class="${inputCls}">
+                <option value="geplant" ${eq.status === 'geplant' ? 'selected' : ''}>Offen / Ziel</option>
+                <option value="finanziert" ${eq.status === 'finanziert' ? 'selected' : ''}>Läuft / Startet</option>
+                <option value="vorhanden" ${eq.status === 'vorhanden' ? 'selected' : ''}>Vorhanden</option>
+              </select>
+              <input name="title" value="${esc(eq.title)}" placeholder="Titel (z. B. Bambu Lab A1)" required class="${inputCls} sm:col-span-2" />
+              <textarea name="desc" placeholder="Kurze Beschreibung" rows="2" required class="${inputCls} sm:col-span-2">${esc(eq.desc)}</textarea>
+              <p class="text-[11px] text-stone-500 sm:col-span-2">Das Symbol wählt die Seite automatisch aus Kategorie/Titel: <em>Druck/Filament</em> (Würfel), <em>Löt/Repair/Werkzeug</em> (Schraubenschlüssel), <em>CAD/Laptop/PC</em> (Laptop), sonst Werkbank.</p>
+              <div class="flex flex-wrap justify-end gap-2 sm:col-span-2">
+                ${isEdit ? `<button type="button" id="admin-eq-cancel" class="rounded-full border border-stone-300 bg-white px-4 py-2 text-xs font-bold text-stone-700 hover:bg-stone-50">Abbrechen</button>` : ''}
+                <button type="submit" class="rounded-full bg-emerald-700 px-5 py-2 font-bold text-white hover:bg-emerald-800">${isEdit ? 'Änderungen speichern' : 'Hinzufügen'}</button>
+              </div>
+            </form>
+          `;
+          box.querySelectorAll('[data-eq-up]').forEach((b) => b.addEventListener('click', () => {
+            const i = Number(b.dataset.eqUp);
+            if (i <= 0) return;
+            [data.equipment[i - 1], data.equipment[i]] = [data.equipment[i], data.equipment[i - 1]];
+            editingEquipmentIndex = null;
+            saveDraft(); renderAll(); renderAdminTab();
+          }));
+          box.querySelectorAll('[data-eq-down]').forEach((b) => b.addEventListener('click', () => {
+            const i = Number(b.dataset.eqDown);
+            if (i >= data.equipment.length - 1) return;
+            [data.equipment[i + 1], data.equipment[i]] = [data.equipment[i], data.equipment[i + 1]];
+            editingEquipmentIndex = null;
+            saveDraft(); renderAll(); renderAdminTab();
+          }));
+          box.querySelectorAll('[data-eq-cycle]').forEach((b) => b.addEventListener('click', () => {
+            const order = ['geplant', 'finanziert', 'vorhanden'];
+            const item = data.equipment[Number(b.dataset.eqCycle)];
+            item.status = order[(order.indexOf(item.status) + 1) % order.length];
+            saveDraft(); renderAll(); renderAdminTab();
+          }));
+          box.querySelectorAll('[data-eq-edit]').forEach((b) => b.addEventListener('click', () => {
+            editingEquipmentIndex = Number(b.dataset.eqEdit);
+            renderAdminTab();
+            box.querySelector('#admin-eq-form')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }));
+          box.querySelectorAll('[data-eq-del]').forEach((b) => b.addEventListener('click', () => {
+            const idx = Number(b.dataset.eqDel);
+            data.equipment.splice(idx, 1);
+            if (editingEquipmentIndex === idx) editingEquipmentIndex = null;
+            else if (editingEquipmentIndex !== null && idx < editingEquipmentIndex) editingEquipmentIndex -= 1;
+            saveDraft(); renderAll(); renderAdminTab();
+          }));
+          box.querySelector('#admin-eq-cancel')?.addEventListener('click', () => {
+            editingEquipmentIndex = null;
+            renderAdminTab();
+          });
+          box.querySelector('#admin-eq-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const entry = {
+              tag: String(fd.get('tag') || '').trim(),
+              title: String(fd.get('title') || '').trim(),
+              desc: String(fd.get('desc') || '').trim(),
+              status: String(fd.get('status') || 'geplant')
+            };
+            if (isEdit) {
+              data.equipment[editingEquipmentIndex] = entry;
+              editingEquipmentIndex = null;
+              showToast('Ausstattungs-Karte aktualisiert.');
+            } else {
+              data.equipment.push(entry);
+              showToast('Ausstattungs-Karte hinzugefügt.');
+            }
+            saveDraft(); renderAll(); renderAdminTab();
           });
         }
 
@@ -1056,8 +1324,8 @@
                     <div class="text-xs text-stone-500">${esc(r.phase)} • ${esc(r.date)} • ${esc(statusStyles[r.status]?.label || r.status)}</div>
                   </div>
                   <div class="flex shrink-0 gap-1.5">
-                    <button data-rm-cycle="${i}" class="rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900 hover:bg-amber-100">Status</button>
-                    <button data-rm-del="${i}" class="rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100">Löschen</button>
+                    <button type="button" data-rm-cycle="${i}" class="rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-900 hover:bg-amber-100">Status</button>
+                    <button type="button" data-rm-del="${i}" class="rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100">Löschen</button>
                   </div>
                 </div>
               `).join('')}
@@ -1078,12 +1346,12 @@
           `;
           box.querySelectorAll('[data-rm-cycle]').forEach((b) => b.addEventListener('click', () => {
             const order = ['planned', 'active', 'done'];
-            const item = data.roadmap[b.dataset.rmCycle];
+            const item = data.roadmap[Number(b.dataset.rmCycle)];
             item.status = order[(order.indexOf(item.status) + 1) % order.length];
             saveDraft(); renderAll(); renderAdminTab();
           }));
           box.querySelectorAll('[data-rm-del]').forEach((b) => b.addEventListener('click', () => {
-            data.roadmap.splice(b.dataset.rmDel, 1);
+            data.roadmap.splice(Number(b.dataset.rmDel), 1);
             saveDraft(); renderAll(); renderAdminTab();
           }));
           box.querySelector('#admin-rm-add').addEventListener('submit', (e) => {
@@ -1091,11 +1359,11 @@
             const fd = new FormData(e.target);
             data.roadmap.push({
               id: 'r' + Date.now(),
-              phase: fd.get('phase').trim(),
-              date: fd.get('date').trim(),
-              title: fd.get('title').trim(),
-              desc: fd.get('desc').trim(),
-              status: fd.get('status')
+              phase: String(fd.get('phase') || '').trim(),
+              date: String(fd.get('date') || '').trim(),
+              title: String(fd.get('title') || '').trim(),
+              desc: String(fd.get('desc') || '').trim(),
+              status: String(fd.get('status') || 'planned')
             });
             saveDraft(); renderAll(); renderAdminTab();
             showToast('Meilenstein hinzugefügt.');
@@ -1111,7 +1379,7 @@
                     <div class="truncate font-bold text-stone-900">${esc(p.title)}</div>
                     <div class="truncate text-xs text-stone-500">${esc(catLabels[p.category] || p.category)} • ${esc(p.mediaType)} • ${esc(p.mediaUrl || 'Platzhalter')}</div>
                   </div>
-                  <button data-p-del="${i}" class="shrink-0 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100">Löschen</button>
+                  <button type="button" data-p-del="${i}" class="shrink-0 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100">Löschen</button>
                 </div>
               `).join('')}
             </div>
@@ -1137,7 +1405,7 @@
             </form>
           `;
           box.querySelectorAll('[data-p-del]').forEach((b) => b.addEventListener('click', () => {
-            data.projects.splice(b.dataset.pDel, 1);
+            data.projects.splice(Number(b.dataset.pDel), 1);
             saveDraft(); renderAll(); renderAdminTab();
           }));
           box.querySelector('#admin-p-add').addEventListener('submit', (e) => {
@@ -1145,14 +1413,14 @@
             const fd = new FormData(e.target);
             data.projects.unshift({
               id: 'p' + Date.now(),
-              title: fd.get('title').trim(),
-              category: fd.get('category'),
-              mediaType: fd.get('mediaType'),
-              mediaUrl: fd.get('mediaUrl').trim(),
-              date: fd.get('date').trim(),
-              credit: fd.get('credit').trim(),
-              specs: fd.get('specs').trim(),
-              summary: fd.get('summary').trim()
+              title: String(fd.get('title') || '').trim(),
+              category: String(fd.get('category') || '3d'),
+              mediaType: String(fd.get('mediaType') || 'image'),
+              mediaUrl: String(fd.get('mediaUrl') || '').trim(),
+              date: String(fd.get('date') || '').trim(),
+              credit: String(fd.get('credit') || '').trim(),
+              specs: String(fd.get('specs') || '').trim(),
+              summary: String(fd.get('summary') || '').trim()
             });
             saveDraft(); renderAll(); renderAdminTab();
             showToast('Projekt hinzugefügt.');
@@ -1168,7 +1436,7 @@
                     <div class="truncate font-bold text-stone-900">${esc(w.name)}</div>
                     <div class="truncate text-xs text-stone-500">${esc(tierLabels[w.tier] || w.tier)} • ${esc(w.color)} • ${esc(w.badge || '')}</div>
                   </div>
-                  <button data-w-del="${i}" class="shrink-0 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100">Löschen</button>
+                  <button type="button" data-w-del="${i}" class="shrink-0 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100">Löschen</button>
                 </div>
               `).join('')}
             </div>
@@ -1198,20 +1466,21 @@
             </form>
           `;
           box.querySelectorAll('[data-w-del]').forEach((b) => b.addEventListener('click', () => {
-            data.wallOfFame.splice(b.dataset.wDel, 1);
+            data.wallOfFame.splice(Number(b.dataset.wDel), 1);
             saveDraft(); renderAll(); renderAdminTab();
           }));
           box.querySelector('#admin-w-add').addEventListener('submit', (e) => {
             e.preventDefault();
             const fd = new FormData(e.target);
+            const tierVal = String(fd.get('tier') || 'mint');
             data.wallOfFame.unshift({
               id: 'w' + Date.now(),
-              name: fd.get('name').trim(),
-              badge: fd.get('badge').trim() || tierLabels[fd.get('tier')],
-              tier: fd.get('tier'),
-              color: fd.get('color'),
-              message: fd.get('message').trim(),
-              date: fd.get('date').trim()
+              name: String(fd.get('name') || '').trim(),
+              badge: String(fd.get('badge') || '').trim() || tierLabels[tierVal],
+              tier: tierVal,
+              color: String(fd.get('color') || 'emerald'),
+              message: String(fd.get('message') || '').trim(),
+              date: String(fd.get('date') || '').trim()
             });
             saveDraft(); renderAll(); renderAdminTab();
             showToast('Sponsor-Ziegel eingetragen!');
@@ -1255,6 +1524,7 @@
           box.querySelector('#import-json-btn').addEventListener('click', triggerJsonPicker);
           box.querySelector('#reset-local-btn').addEventListener('click', () => {
             clearDraft();
+            editingEquipmentIndex = null;
             if (liveData) {
               data = normalizeData(liveData);
               showBanner(null);
@@ -1281,6 +1551,7 @@
             liveRaw = text.trim();
             liveData = normalizeData(parsed);
             data = normalizeData(parsed);
+            editingEquipmentIndex = null;
             clearDraft();
             showBanner(null);
             renderAll();
@@ -1330,6 +1601,7 @@
       });
 
       const openAdmin = () => {
+        editingEquipmentIndex = null;
         renderAdminTab();
         document.getElementById('admin-dialog').showModal();
       };
@@ -1343,6 +1615,7 @@
       document.querySelectorAll('.admin-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
           activeAdminTab = btn.dataset.adminTab;
+          editingEquipmentIndex = null;
           renderAdminTab();
         });
       });
