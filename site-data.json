@@ -3,7 +3,6 @@
     "brand": "Soziale MINT-Werkstatt",
     "subbrand": "3D-Druck AG • Michelberg-Gymnasium & Schubart-Realschule",
     "badge": "Schulsozialarbeit • Michelberg-Gymnasium & Schubart-Realschule",
-    "city": "Geislingen an der Steige",
     "statusDate": "17.12.2026",
     "gofundmeUrl": "https://gofund.me/14efedac2",
     "contactEmail": "fabian.teimel@geislingen.de",
@@ -14,17 +13,42 @@
     "heroHeadline": "Selber bauen statt wegwerfen: unsere offene 3D- & Reparatur-Werkstatt.",
     "heroText": "In unserer schuleigenen Werkstatt tüfteln Jugendliche klassen- und schulübergreifend mit 3D-Druckern, Lötstationen und CAD. Ohne Hürden, ohne Geldbeutel-Druck – getragen von der Schulsozialarbeit, engagierten Schülern und einer geplanten Kooperation mit dem ReparaturCafé Geislingen.",
     "stats": [
-      { "label": "Drucker im Einsatz", "value": "1 (Ziel: 3)" },
-      { "label": "Schulen am Campus", "value": "2" },
-      { "label": "Reparierte Geräte", "value": "6+" },
-      { "label": "Gedruckte Sponsor-Ziegel", "value": "Start läuft" }
-    ]
+      {
+        "label": "Drucker im Einsatz",
+        "value": "1 (Ziel: 3)"
+      },
+      {
+        "label": "Schulen am Campus",
+        "value": "2"
+      },
+      {
+        "label": "Reparierte Geräte",
+        "value": "6+"
+      },
+      {
+        "label": "Gedruckte Sponsor-Ziegel",
+        "value": "Start läuft"
+      }
+    ],
+    "city": "Geislingen an der Steige"
   },
   "milestones": [
-    { "amount": 500, "label": "Filament & Werkzeug" },
-    { "amount": 1500, "label": "Lötplätze & 2. Drucker" },
-    { "amount": 2500, "label": "CAD-Arbeitsplätze" },
-    { "amount": 5000, "label": "Vollausbau Werkstatt" }
+    {
+      "amount": 500,
+      "label": "Filament & Werkzeug"
+    },
+    {
+      "amount": 1500,
+      "label": "Lötplätze & 2. Drucker"
+    },
+    {
+      "amount": 2500,
+      "label": "CAD-Arbeitsplätze"
+    },
+    {
+      "amount": 5000,
+      "label": "Vollausbau Werkstatt"
+    }
   ],
   "equipment": [
     {
@@ -141,6 +165,78 @@
     }
   ],
   "wallOfFame": [
+    {
+      "id": "w1797513863292",
+      "name": "Volksbank Göppingen e.G.",
+      "badge": "250€",
+      "tier": "mint",
+      "color": "cyan",
+      "message": "",
+      "date": "Dez. 2026"
+    },
+    {
+      "id": "w1797513830493",
+      "name": "Nina Muckert",
+      "badge": "50€",
+      "tier": "slate",
+      "color": "gold",
+      "message": "",
+      "date": "Dez. 2026"
+    },
+    {
+      "id": "w1797513789846",
+      "name": "Natalie Teixeira",
+      "badge": "25€",
+      "tier": "slate",
+      "color": "rose",
+      "message": "",
+      "date": "Dez. 2026"
+    },
+    {
+      "id": "w1797513757679",
+      "name": "Philipp Gorges",
+      "badge": "100€",
+      "tier": "slate",
+      "color": "emerald",
+      "message": "",
+      "date": "Dez. 2026"
+    },
+    {
+      "id": "w1797513722941",
+      "name": "Familie Czermin",
+      "badge": "20€",
+      "tier": "slate",
+      "color": "gold",
+      "message": "",
+      "date": "Dez. 2026"
+    },
+    {
+      "id": "w1797513694668",
+      "name": "Familie Angelus",
+      "badge": "150€",
+      "tier": "slate",
+      "color": "violet",
+      "message": "",
+      "date": "Dez. 2026"
+    },
+    {
+      "id": "w1797513655968",
+      "name": "Familie Bolzmann",
+      "badge": "50€",
+      "tier": "slate",
+      "color": "amber",
+      "message": "",
+      "date": "Dez. 2026"
+    },
+    {
+      "id": "w1797513626996",
+      "name": "Intersport Britzelmayer",
+      "badge": "50€",
+      "tier": "slate",
+      "color": "cyan",
+      "message": "",
+      "date": "Dez. 2026"
+    },
     {
       "id": "w1",
       "name": "Beispiel: Dein Unternehmen?",
