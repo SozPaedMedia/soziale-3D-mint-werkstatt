@@ -349,10 +349,6 @@
       <div class="flex flex-wrap items-center gap-4">
         <button type="button" data-open-dialog="impressum-dialog" class="font-medium transition hover:text-stone-900">Impressum</button>
         <button type="button" data-open-dialog="datenschutz-dialog" class="font-medium transition hover:text-stone-900">Datenschutz</button>
-        <button type="button" id="open-admin-btn" class="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-stone-100 px-3 py-1.5 text-[11px] font-semibold text-stone-600 transition hover:border-amber-300 hover:bg-amber-50 hover:text-amber-900" title="Pflege-Modus (Strg+Shift+E)">
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-          Pflege-Modus
-        </button>
       </div>
     </div>
   </footer>
@@ -435,7 +431,7 @@
     </div>
   </dialog>
 
-  <!-- Pflege-Modus Modal -->
+  <!-- Pflege-Modus Modal (nur per Strg+Shift+E oder ?pflege=1) -->
   <dialog id="admin-dialog" class="max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-3xl border border-stone-200 bg-[#faf7f2] p-0 text-stone-800 shadow-2xl">
     <div class="flex items-center justify-between border-b border-stone-200 bg-white px-5 py-4">
       <div>
@@ -1601,11 +1597,13 @@
       });
 
       const openAdmin = () => {
+        const dlg = document.getElementById('admin-dialog');
         editingEquipmentIndex = null;
         renderAdminTab();
-        document.getElementById('admin-dialog').showModal();
+        if (!dlg.open) dlg.showModal();
       };
-      document.getElementById('open-admin-btn').addEventListener('click', openAdmin);
+      const shouldOpenAdminFromUrl = new URLSearchParams(location.search).get('pflege') === '1';
+
       document.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'e') {
           e.preventDefault();
@@ -1655,6 +1653,10 @@
           } else {
             showBanner(isFileProtocol ? 'file-fallback' : 'fetch-error');
           }
+        }
+
+        if (shouldOpenAdminFromUrl) {
+          openAdmin();
         }
       }
 
