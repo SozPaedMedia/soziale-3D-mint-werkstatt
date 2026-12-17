@@ -1,0 +1,190 @@
+{
+  "meta": {
+    "brand": "Soziale MINT-Werkstatt",
+    "subbrand": "3D-Druck AG • Michelberg-Gymnasium & Schubart-Realschule",
+    "badge": "Schulsozialarbeit • Michelberg-Gymnasium & Schubart-Realschule",
+    "city": "Geislingen an der Steige",
+    "statusDate": "17.12.2026",
+    "gofundmeUrl": "https://gofund.me/14efedac2",
+    "contactEmail": "fabian.teimel@geislingen.de",
+    "association": "Verein der Freunde des Michelberg-Gymnasiums Geislingen e. V.",
+    "raised": 875,
+    "goal": 5000,
+    "donors": 12,
+    "heroHeadline": "Selber bauen statt wegwerfen: unsere offene 3D- & Reparatur-Werkstatt.",
+    "heroText": "In unserer schuleigenen Werkstatt tüfteln Jugendliche klassen- und schulübergreifend mit 3D-Druckern, Lötstationen und CAD. Ohne Hürden, ohne Geldbeutel-Druck – getragen von der Schulsozialarbeit, engagierten Schülern und einer geplanten Kooperation mit dem ReparaturCafé Geislingen.",
+    "stats": [
+      { "label": "Drucker im Einsatz", "value": "1 (Ziel: 3)" },
+      { "label": "Schulen am Campus", "value": "2" },
+      { "label": "Reparierte Geräte", "value": "6+" },
+      { "label": "Gedruckte Sponsor-Ziegel", "value": "Start läuft" }
+    ]
+  },
+  "milestones": [
+    { "amount": 500, "label": "Filament & Werkzeug" },
+    { "amount": 1500, "label": "Lötplätze & 2. Drucker" },
+    { "amount": 2500, "label": "CAD-Arbeitsplätze" },
+    { "amount": 5000, "label": "Vollausbau Werkstatt" }
+  ],
+  "equipment": [
+    {
+      "title": "3D-Drucker & Filament",
+      "desc": "Zuverlässige FDM-Drucker (u. a. Bambu Lab A1), Ersatzdüsen sowie PLA/PETG für Alltagsteile, Prototypen und Sponsor-Ziegel.",
+      "status": "finanziert",
+      "tag": "Fertigung"
+    },
+    {
+      "title": "Lötplätze & Messtechnik",
+      "desc": "Geregelte Lötstationen, Multimeter, Absaugung und Schraubendreher-Sets für Controller- und Kleingeräte-Reparaturen.",
+      "status": "geplant",
+      "tag": "Repair-Café"
+    },
+    {
+      "title": "CAD-Arbeitsplätze",
+      "desc": "Gebrauchte Laptops oder Desktops für Konstruktion in Tinkercad & OpenSCAD – auch Sachspenden sind herzlich willkommen.",
+      "status": "geplant",
+      "tag": "Konstruktion"
+    },
+    {
+      "title": "Werkbänke & Ordnung",
+      "desc": "Stabile Arbeitstische, Sortimentskästen und Platz für unsere echte Wall of Fame direkt an der Werkstattwand.",
+      "status": "vorhanden",
+      "tag": "Raum"
+    }
+  ],
+  "roadmap": [
+    {
+      "id": "r1",
+      "phase": "Meilenstein 1",
+      "date": "Frühjahr 2026",
+      "title": "Startschuss der 3D-Druck AG",
+      "desc": "Der erste Drucker läuft am Campus. Jugendliche lernen in Kleingruppen vom ersten Modell in Tinkercad bis zum fertigen Druckteil.",
+      "status": "done"
+    },
+    {
+      "id": "r2",
+      "phase": "Meilenstein 2",
+      "date": "Dezember 2026",
+      "title": "Launch der GoFundMe-Kampagne",
+      "desc": "Bündelung aller Spenden über den Förderverein – starker Start mit bereits 875 € aus den ersten 12 Spenden.",
+      "status": "done"
+    },
+    {
+      "id": "r3",
+      "phase": "Meilenstein 3",
+      "date": "Läuft aktuell",
+      "title": "Kooperation mit dem ReparaturCafé & Sponsor-Ziegel",
+      "desc": "Erste gemeinsame Reparaturen (z. B. Stick-Drift an Gamecontrollern) sowie Design und Testdruck der klemmbausteinkompatiblen Ziegel für unsere Wand.",
+      "status": "active"
+    },
+    {
+      "id": "r4",
+      "phase": "Meilenstein 4",
+      "date": "2027",
+      "title": "Ausbau auf mehrere Druck- & Lötplätze",
+      "desc": "Sobald weitere Spenden eingehen, rüsten wir Schritt für Schritt nach – ohne Leerlauf, jeder Euro geht direkt in Nutzwert für die Kids.",
+      "status": "planned"
+    },
+    {
+      "id": "r5",
+      "phase": "Meilenstein 5",
+      "date": "2027",
+      "title": "Offene Werkstattzeiten & Peer-Mentoring",
+      "desc": "Erfahrene Jugendliche helfen Jüngeren bei eigenen Projekten und Reparaturen – offener Anlaufpunkt für beide Schulen am Campus.",
+      "status": "planned"
+    }
+  ],
+  "projects": [
+    {
+      "id": "p1",
+      "title": "Wall-of-Fame Sponsor-Ziegel",
+      "category": "3d",
+      "mediaType": "image",
+      "mediaUrl": "images/sponsor-ziegel.jpg",
+      "summary": "Personalisierte, klemmbaustein-kompatible Steine mit Name oder Logo. Jeder Unterstützer-Ziegel wächst in unserer echten Werkstattwand mit.",
+      "specs": "PETG / PLA • 0,20 mm Schicht • Eigenkonstruktion (OpenSCAD)",
+      "credit": "3D-Druck AG • Beispielbild-Platzhalter",
+      "date": "Dez. 2026"
+    },
+    {
+      "id": "p2",
+      "title": "Controller Stick-Drift Reparatur",
+      "category": "repair",
+      "mediaType": "image",
+      "mediaUrl": "images/controller-reparatur.jpg",
+      "summary": "Statt einen kaputten Gamecontroller für 70 € neu zu kaufen: öffnen, Kontakte prüfen, Stick-Modul wechseln und wieder zocken.",
+      "specs": "Lötplatz • Feinmechanik • Kooperation ReparaturCafé",
+      "credit": "Werkstatt-Team • Beispiel-Eintrag",
+      "date": "Herbst 2026"
+    },
+    {
+      "id": "p3",
+      "title": "Alltagshelfer & Ersatzteile auf Maß",
+      "category": "school",
+      "mediaType": "image",
+      "mediaUrl": "images/ersatzteile.jpg",
+      "summary": "Abgebrochene Halterungen, Schutzkappen oder individuelle Reglerknöpfe: ausmessen, nachkonstruieren und passgenau drucken.",
+      "specs": "Tinkercad / OpenSCAD • FDM-Druck • Nachhaltigkeit live",
+      "credit": "Schülerprojekt • Beispiel-Eintrag",
+      "date": "2026"
+    },
+    {
+      "id": "p4",
+      "title": "Drucker-Zeitraffer (Video-Platzhalter)",
+      "category": "video",
+      "mediaType": "video",
+      "mediaUrl": "",
+      "summary": "Hier kannst du einfach einen YouTube-Link (wird datenschutzfreundlich über youtube-nocookie eingebunden) oder eine lokale Datei wie videos/timelapse.mp4 hinterlegen.",
+      "specs": "MP4 / YouTube • Datenschutz-Einbettung",
+      "credit": "AG-Doku • Video noch verknüpfen",
+      "date": "Demnächst"
+    }
+  ],
+  "wallOfFame": [
+    {
+      "id": "w1",
+      "name": "Beispiel: Dein Unternehmen?",
+      "tier": "platin",
+      "color": "gold",
+      "badge": "Werkbank-Partner",
+      "message": "Hier steht dein Firmenname als echter 3D-Ziegel an unserer Werkstattwand & digital.",
+      "date": "Platzhalter"
+    },
+    {
+      "id": "w2",
+      "name": "Beispiel: Technik-Pate #1",
+      "tier": "amber",
+      "color": "amber",
+      "badge": "GoFundMe",
+      "message": "Richtig starke Aktion für die Jugendlichen!",
+      "date": "Platzhalter"
+    },
+    {
+      "id": "w3",
+      "name": "Beispiel: Familie M.",
+      "tier": "mint",
+      "color": "emerald",
+      "badge": "Ziegel-Pate",
+      "message": "Viel Spaß beim Tüfteln und Reparieren.",
+      "date": "Platzhalter"
+    },
+    {
+      "id": "w4",
+      "name": "Beispiel: Anonymer Spender",
+      "tier": "slate",
+      "color": "slate",
+      "badge": "GoFundMe",
+      "message": "Danke für die Arbeit an beiden Schulen.",
+      "date": "Platzhalter"
+    },
+    {
+      "id": "w5",
+      "name": "Beispiel: Sachspende Laptops",
+      "tier": "mint",
+      "color": "cyan",
+      "badge": "Sachspende",
+      "message": "Alte Technik bekommt eine zweite Chance.",
+      "date": "Platzhalter"
+    }
+  ]
+}
