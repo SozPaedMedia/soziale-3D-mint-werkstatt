@@ -54,25 +54,25 @@
     {
       "title": "3D-Drucker & Filament",
       "desc": "Zuverlässige FDM-Drucker (u. a. Bambu Lab A1), Ersatzdüsen sowie PLA/PETG für Alltagsteile, Prototypen und Sponsor-Ziegel.",
-      "status": "finanziert",
+      "status": "Spenden werden noch benötigt",
       "tag": "Fertigung"
     },
     {
       "title": "Lötplätze & Messtechnik",
       "desc": "Geregelte Lötstationen, Multimeter, Absaugung und Schraubendreher-Sets für Controller- und Kleingeräte-Reparaturen.",
-      "status": "geplant",
-      "tag": "Repair-Café"
+      "status": "wird noch benötigt",
+      "tag": "Jugend Repair-Café"
     },
     {
       "title": "CAD-Arbeitsplätze",
       "desc": "Gebrauchte Laptops oder Desktops für Konstruktion in Tinkercad & OpenSCAD – auch Sachspenden sind herzlich willkommen.",
-      "status": "geplant",
+      "status": "wird noch benötigt",
       "tag": "Konstruktion"
     },
     {
       "title": "Werkbänke & Ordnung",
       "desc": "Stabile Arbeitstische, Sortimentskästen und Platz für unsere echte Wall of Fame direkt an der Werkstattwand.",
-      "status": "vorhanden",
+      "status": "wird noch benötigt",
       "tag": "Raum"
     }
   ],
@@ -82,8 +82,8 @@
       "phase": "Meilenstein 1",
       "date": "Frühjahr 2026",
       "title": "Startschuss der 3D-Druck AG",
-      "desc": "Der erste Drucker läuft am Campus. Jugendliche lernen in Kleingruppen vom ersten Modell in Tinkercad bis zum fertigen Druckteil.",
-      "status": "done"
+      "desc": "Der erste Drucker BambuLab A1 läuft am Campus. Jugendliche lernen in Kleingruppen vom ersten Modell in Tinkercad bis zum fertigen Druckteil.",
+      "status": "check"
     },
     {
       "id": "r2",
@@ -91,7 +91,7 @@
       "date": "Dezember 2026",
       "title": "Launch der GoFundMe-Kampagne",
       "desc": "Bündelung aller Spenden über den Förderverein – starker Start mit bereits 875 € aus den ersten 12 Spenden.",
-      "status": "done"
+      "status": "check"
     },
     {
       "id": "r3",
@@ -99,7 +99,7 @@
       "date": "Läuft aktuell",
       "title": "Kooperation mit dem Vereinen, Werkstätten & Sponsor-Ziegel",
       "desc": "Erste gemeinsame Reparaturen (z. B. Stick-Drift an Gamecontrollern) sowie Design und Testdruck der klemmbausteinkompatiblen Ziegel für unsere Wand.",
-      "status": "planned"
+      "status": "in Planung"
     },
     {
       "id": "r4",
@@ -107,7 +107,7 @@
       "date": "2027",
       "title": "Ausbau auf mehrere Druck- & Lötplätze",
       "desc": "Sobald weitere Spenden eingehen, rüsten wir Schritt für Schritt nach – ohne Leerlauf, jeder Euro geht direkt in Nutzwert für die Kids.",
-      "status": "planned"
+      "status": "v"
     },
     {
       "id": "r5",
@@ -115,7 +115,7 @@
       "date": "2027",
       "title": "Offene Werkstattzeiten & Peer-Mentoring",
       "desc": "Erfahrene Jugendliche helfen Jüngeren bei eigenen Projekten und Reparaturen – offener Anlaufpunkt für beide Schulen am Campus.",
-      "status": "planned"
+      "status": "in Planung"
     }
   ],
   "projects": [
